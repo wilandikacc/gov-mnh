@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome to GOV.MNH</title>
+<meta name="claude:search" content="A government-style home page for the fictional GOV.MNH. It has a maroon header with a wide menu and search, a paged row of news with rounded-square pictures, expandable topics on a white background and a dark grey directory footer. Written in British English.">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:rgb(187,0,44);--ink:#0b0c0c;--grey:#505a5f;--line:#cecece;--paper:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.45 "Public Sans",Arial,sans-serif}
+.wrap{max-width:1192px;margin:auto;padding:0 20px}
+a{color:var(--ink);text-underline-offset:4px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffdd00;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--red);color:#fff;padding-bottom:64px}
+.bar{display:flex;align-items:stretch;justify-content:space-between;min-height:74px}
+.logo{align-self:center}
+.tools{display:flex}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.logo i{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block;margin:0 2px}
+.tools button{background:none;border:0;border-left:1px solid #ffffff55;border-bottom:4px solid transparent;color:#fff;font-weight:600;padding:4px 22px 0;display:flex;align-items:center;gap:8px}
+.tools button[aria-expanded=true]{background:#f5f7f8;color:var(--red);border-bottom-color:var(--red)}
+.panel{background:#f5f7f8;color:var(--ink);padding:44px 0 52px}
+.panel h2{font-size:26px}
+.mega{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+.mega ul{list-style:none;padding:0;margin:0;columns:2;column-gap:40px}
+.mega .gov{columns:1}
+.mega li{break-inside:avoid;margin:0 0 18px}
+.mega a{font-weight:600}
+.gov span{display:block;font-size:16px;margin-top:4px}
+.panel input{border:2px solid var(--ink)}
+.panel form button{background:var(--ink);color:#fff}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:13em;margin:44px 0 40px}
+label{display:block;font-weight:600;font-size:21px;margin-bottom:10px}
+form{display:flex;max-width:756px}
+input{flex:1;min-width:0;height:60px;border:0;padding:0 16px;font:inherit;color:var(--ink);background:#fff}
+form button{width:60px;border:0;border-left:1px solid var(--line);background:#f6e3e7;color:var(--red)}
+section{padding-top:52px}
+h2{font-size:36px;font-weight:800;margin-bottom:22px}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pic{width:100%;aspect-ratio:1;border-radius:32px;display:block;overflow:hidden}
+article h3{font-size:21px;line-height:1.35;margin:16px 0 10px}
+article p{font-size:17px}
+time{display:block;color:var(--grey);font-size:16px;margin-top:12px}
+.pager{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:28px}
+.pager button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:24px;line-height:1}
+.topics{max-width:780px;border-top:4px solid var(--ink);margin-top:56px;padding-top:40px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:21px;text-decoration:underline;text-underline-offset:4px}
+summary span{grid-column:1}
+summary::after{content:"›";grid-column:2;grid-row:1/3;font-size:34px}
+details[open]:not(.closing) summary::after{transform:rotate(90deg)}
+ul{margin-top:12px;padding-left:22px}
+li{margin:6px 0}
+footer{margin-top:64px;font-size:16px}
+.dark{background:#373737;color:#d6d6d6;padding:56px 0 36px}
+.dark a{color:inherit;text-decoration:none}
+.dark a:hover{text-decoration:underline}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 24px}
+.cols h3{font-size:19px;margin-bottom:8px}
+.cols ul{list-style:none;padding:0;margin:0}
+.cols a::before,.policy a::before{content:"› ";color:#999}
+.policy,.social{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:56px}
+.policy{justify-content:center}
+.social{justify-content:flex-end;margin-top:32px;font-weight:600}
+.seal{text-align:center;padding:56px 20px 40px;color:var(--grey)}
+.flag{display:inline-flex;border:1px solid var(--line)}
+.seal strong{display:block;color:var(--ink);font-size:30px;margin-top:14px}
+.seal p{margin-top:14px;font-size:14px}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.logo circle+circle{transform-origin:20px 20px;animation:pulse 3s ease-in-out infinite}
+details ul{overflow:hidden}
+.panel{overflow:hidden}
+#findBtn{display:grid;place-items:center}
+#findBtn svg{grid-area:1/1;transition:transform .45s ease,opacity .45s ease}
+#findBtn .x,#findBtn[aria-expanded=true] .lens{opacity:0;transform:rotate(-90deg) scale(.4)}
+#findBtn[aria-expanded=true] .x{opacity:1;transform:none}
+#findBtn[aria-expanded=true] .lens{transform:rotate(90deg) scale(.4)}
+.pic{transition:transform .35s,box-shadow .35s}
+article:hover .pic{transform:translateY(-8px);box-shadow:0 16px 30px #0003}
+summary b,summary::after,.pager button{transition:transform .45s ease}
+summary:hover b{transform:translateX(6px)}
+.pager button:hover{transform:scale(1.15)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
+.reveal.above{transform:translateY(-32px)}
+.reveal.seen{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:760px){.mega{grid-template-columns:1fr}.mega ul{columns:1}.cols{grid-template-columns:1fr 1fr}.logo{font-size:26px}.tools button{padding:4px 14px 0}.news{grid-template-columns:1fr;max-width:420px;margin:auto}h2{font-size:28px}header{padding-bottom:44px}}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--red);color:#fff;box-shadow:0 2px 12px #0002}
+.top .panel{overflow:hidden auto;max-height:calc(100vh - 74px)}
+html{scroll-padding-top:80px}
+header{display:flow-root}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .03em .08em 0;margin:0 -.03em -.08em 0}
+.ch{display:inline-block;transform:translateY(115%);opacity:0}
+.show .ch{transform:none;opacity:1;transition:transform .5s cubic-bezier(.16,1,.3,1) calc(var(--i)*22ms),opacity .35s ease calc(var(--i)*22ms)}
+.done .ch{transform:none;opacity:1;transition:none}
+@media(prefers-reduced-motion:reduce){.ch{transform:none;opacity:1}}
+.pic.empty{background:#eee}
+#soon{min-height:50vh}
+body{overflow-x:clip}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="#fff" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="9" fill="rgb(187,0,44)"/></svg>
+      <span>GOV<i></i>MNH</span>
+    </a>
+    <div class="tools">
+      <button id="menuBtn" aria-expanded="false" aria-controls="menu"><b id="chev">▾</b> Menu</button>
+      <button id="findBtn" aria-expanded="false" aria-controls="find" aria-label="Search"><svg class="x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 5l14 14M19 5L5 19"/></svg><svg class="lens" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+    </div>
+  </div>
+  <nav class="panel" id="menu" hidden>
+    <div class="wrap mega">
+      <div><h2>Services and information</h2><ul>
+        <li><a href="#topics" data-t="0">Government</a></li><li><a href="#topics" data-t="1">History</a></li><li><a href="#topics" data-t="2">National identity</a></li><li><a href="#topics" data-t="3">Foreign affairs</a></li>
+      </ul></div>
+      <div><h2>Government activity</h2><ul class="gov">
+        <li><a href="#topics">Departments</a><span>Departments, agencies and public bodies</span></li>
+        <li><a href="#news">News</a><span>News stories, speeches, letters and notices</span></li>
+      </ul></div>
+    </div>
+  </nav>
+  <div class="panel" id="find" hidden>
+    <div class="wrap"><label for="q2">Search GOV.MNH</label>
+      <form id="search2" role="search"><input id="q2" type="search" autocomplete="off"><button aria-label="Search">›</button></form>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <h1>Our home of government information and national affairs</h1>
+    <label for="q">Search</label>
+    <form id="search" role="search">
+      <input id="q" type="search" autocomplete="off">
+      <button aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+    </form>
+  </div>
+</header>
+<main class="wrap">
+  <p id="status" role="status" style="padding-top:20px" hidden></p>
+  <section id="soon" hidden>
+    <h1 id="soonTitle"></h1>
+    <p>Coming soon</p>
+    <p style="margin-top:28px"><a href="#top">← Back to home</a></p>
+  </section>
+  <section id="news">
+    <h2>Latest news</h2>
+    <div class="news" id="cards"></div>
+  </section>
+  <section class="topics" id="topics">
+    <h2>Services and information</h2>
+    <div id="list"></div>
+  </section>
+</main>
+<footer>
+  <div class="dark"><div class="wrap">
+    <div class="cols">
+      <div><h3><a href="#topics">Topics</a></h3></div>
+      <div><h3><a href="#news">Publications</a></h3><ul><li><a href="#news">News</a></li></ul></div>
+      <div><h3><a href="#topics">Minaruhawa</a></h3><ul><li><a href="#topics">National Flag</a></li></ul></div>
+      <div><h3><a href="#topics">Government</a></h3><ul><li><a href="#topics">Cabinet</a></li></ul></div>
+      <div><h3>Archives</h3><ul><li><a href="#topics">News</a></li></ul></div>
+    </div>
+    <div class="policy"><a href="#top">About This Site</a><a href="#top">Copyright Information</a><a href="#top">Privacy Policy</a><a href="#top">Social Media Policy</a><a href="#top">Site Map</a><a href="#top">Web Accessibility</a></div>
+  </div></div>
+  <div class="seal">
+    <span class="flag"><svg width="210" height="140" viewBox="0 0 1500 1000" fill="rgb(187,0,44)" role="img" aria-label="Flag of Minaruhawa"><rect width="1500" height="1000" fill="#fff"/><circle cx="750" cy="500" r="300"/><path d="M42 445h209v110H42zM282 445h142v110H282zM1082 445h209v110h-209zM1327 445h141v110h-141z"/></svg></span>
+    <strong>GOV.MNH</strong>Government of Minaruhawa
+    <p>Public Relations Office, Cabinet Office<br>© 2026 The Government of Minaruhawa. All rights reserved.<br>This is a fictional website. All news and information are examples only.</p>
+  </div>
+</footer>
+<script>
+// Add news here, newest first. Format:
+// ["Title","Short summary","30 December 2026","#1d4e68","#e9c46a"],
+const news=[];
+const topics=[
+["Government","Ministers, departments and how decisions are made",["Cabinet and ministers","Departments and agencies","Laws and consultations"]],
+["History","The people and events that shaped the nation",["Timeline of the nation","National archives"]],
+["National identity","Symbols, languages and culture",["Flag and emblem","Languages and culture"]],
+["Foreign affairs","Embassies and international relations",["Embassies and consulates","Treaties and partnerships"]]];
+const $=id=>document.getElementById(id);
+let query="";
+const slug=x=>x.toLowerCase().replace(/[^a-z]+/g,"-");
+const has=(...t)=>t.join(" ").toLowerCase().includes(query);
+function art([, , ,a,b],i){return `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${a}"/><circle cx="${25+i*10}" cy="30" r="13" fill="${b}"/><path d="M0 75L30 ${48+i*3}L52 70L72 ${55-i*2}L100 72V100H0Z" fill="${b}" opacity=".65"/></svg>`}
+function render(){
+  const found=news.slice(0,3).map((n,i)=>[n,i]).filter(([n])=>has(n[0],n[1]));
+  $("cards").innerHTML=found.map(([n,i])=>`<article>${art(n,i)}<h3>${n[0]}</h3><p>${n[1]}</p><time>${n[2]}</time></article>`).join("")||(news.length?"<p>No news matches. Try a different word.</p>":'<article><div class="pic empty"></div><h3>Coming soon</h3></article>'.repeat(3));
+  const t=topics.filter(t=>has(t[0],t[1],...t[2]));
+  $("list").innerHTML=t.map(([n,d,items])=>`<details${query?" open":""}><summary><b>${n}</b><span>${d}</span></summary><ul>${items.map(x=>`<li><a href="#p-${slug(x)}">${x}</a></li>`).join("")}</ul></details>`).join("")||"<p>No topics match. Try a different word.</p>";
+  $("status").hidden=!query;
+  $("status").textContent=`${found.length} news and ${t.length} topic results for “${$("q").value.trim()}”. Clear the search box to see everything.`;
+  watch(document.querySelectorAll("#cards article"));
+}
+function search(){query=$("q").value.trim().toLowerCase();render()}
+$("search").onsubmit=e=>{e.preventDefault();search();$("status").scrollIntoView()};
+$("q").oninput=search;
+const isOpen=b=>$(b).getAttribute("aria-expanded")==="true";
+function panel(name){
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  [["menu","menuBtn"],["find","findBtn"]].forEach(([p,b])=>{
+    const el=$(p),was=isOpen(b),open=p===name&&!was;
+    if(open===was)return;
+    $(b).setAttribute("aria-expanded",open);
+    el.getAnimations().forEach(a=>a.cancel());
+    el.hidden=false;
+    const frames=[{height:0,paddingTop:0,paddingBottom:0,opacity:0},{height:el.offsetHeight+"px",opacity:1}];
+    const anim=el.animate(open?frames:frames.reverse(),{duration:calm?0:500,easing:"cubic-bezier(.4,0,.2,1)",fill:open?"none":"forwards"});
+    if(!open)anim.onfinish=()=>{el.hidden=true;anim.cancel()};
+  });
+  $("chev").textContent=isOpen("menuBtn")?"▴":"▾";
+  $("findBtn").setAttribute("aria-label",isOpen("findBtn")?"Close search":"Search");
+  if(isOpen("findBtn"))$("q2").focus({preventScroll:true});
+}
+const goTo=sel=>{
+  if(location.hash.startsWith("#p-"))location.hash="#top";
+  setTimeout(()=>document.querySelector(sel).scrollIntoView({behavior:"smooth"}),520);
+};
+$("menuBtn").onclick=()=>panel("menu");
+$("findBtn").onclick=()=>panel("find");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")panel()});
+$("search2").onsubmit=e=>{e.preventDefault();$("q").value=$("q2").value;panel();search();goTo("#status")};
+$("menu").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();panel();if(a.dataset.t){$("q").value="";search();$("list").children[a.dataset.t].open=true}goTo(a.getAttribute("href"))};
+$("list").onclick=e=>{
+  const s=e.target.closest("summary");
+  if(!s)return;
+  e.preventDefault();
+  const d=s.parentElement,ul=d.querySelector("ul");
+  const opening=!d.open||d.classList.contains("closing");
+  const from=d.open?ul.offsetHeight:0;
+  ul.getAnimations().forEach(a=>a.cancel());
+  d.open=true;
+  d.classList.toggle("closing",!opening);
+  const frame=h=>({height:h+"px",marginTop:h?"12px":"0px",opacity:h?1:0});
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const anim=ul.animate([frame(from),frame(opening?ul.offsetHeight:0)],{duration:calm?0:450,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
+  anim.onfinish=()=>{if(!opening){d.open=false;d.classList.remove("closing")}anim.cancel()};
+};
+const io=window.IntersectionObserver&&new IntersectionObserver(es=>{
+  let i=0;
+  es.sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{
+    const el=e.target;
+    el.style.transitionDelay=e.isIntersecting?`${i++*.13}s`:"0s";
+    if(!e.isIntersecting)el.classList.toggle("above",e.boundingClientRect.top<0);
+    el.classList.toggle("seen",e.isIntersecting);
+  });
+});
+function watch(els){if(io)els.forEach(el=>{el.classList.add("reveal");io.observe(el)})}
+watch(document.querySelectorAll(".bar,label[for=q],#search,#news h2,#topics h2,#list,.cols>div,.policy,.seal"));
+if(io){
+  const heroText=document.querySelector("header .wrap");
+  let n=0;
+  heroText.querySelectorAll("h1").forEach(el=>{
+    const text=el.textContent;
+    el.setAttribute("aria-label",text);
+    el.innerHTML=text.split(" ").map(w=>`<span class="word" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="--i:${n++}">${c}</span>`).join("")}</span>`).join(" ");
+  });
+  const heroWatch=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting)heroText.classList.add("show");
+    else if(heroText.classList.contains("show")){
+      heroText.classList.add("done");
+      heroWatch.disconnect();
+      watch(heroText.querySelectorAll("h1"));
+    }
+  });
+  heroWatch.observe(heroText);
+}
+let onSoon=false,lastY=0,leaving;
+history.scrollRestoration="manual";
+function route(){
+  const item=topics.flatMap(t=>t[2]).find(x=>"#p-"+slug(x)===location.hash);
+  const on=!!item;
+  if(on&&!onSoon&&!leaving)lastY=scrollY;
+  const changing=on!==onSoon;
+  const views=[document.querySelector("header"),document.querySelector("main")];
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const apply=()=>{
+    leaving?.forEach(a=>a.cancel());
+    leaving=null;
+    views[0].hidden=on;
+    $("news").hidden=on;
+    $("topics").hidden=on;
+    $("soon").hidden=!on;
+    $("status").hidden=on||!query;
+    document.title=on?item+" - GOV.MNH":"Welcome to GOV.MNH";
+    if(on){$("soonTitle").textContent=item;scrollTo(0,0)}
+    else if(changing){
+      const id=location.hash.slice(1),t=id&&id!=="top"&&document.getElementById(id);
+      t?t.scrollIntoView():scrollTo(0,lastY);
+    }
+    if(changing&&!calm)views.forEach(el=>el.animate([{opacity:0,transform:`translateX(${on?48:-48}px)`},{opacity:1,transform:"none"}],{duration:450,easing:"cubic-bezier(.22,1,.36,1)"}));
+  };
+  clearTimeout(route.timer);
+  onSoon=on;
+  if(changing&&!calm){
+    leaving=views.map(el=>el.animate([{opacity:1},{opacity:0}],{duration:180,fill:"forwards"}));
+    route.timer=setTimeout(apply,180);
+  }else apply();
+}
+addEventListener("hashchange",route);
+render();
+route();
+</script>
+</body>
+</html>
